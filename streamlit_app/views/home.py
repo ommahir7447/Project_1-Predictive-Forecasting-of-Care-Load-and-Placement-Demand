@@ -64,7 +64,7 @@ fig.add_vrect(x0=test_start, x1=fc["date"].max(), fillcolor=rgba(ACCENT_2, 0.06)
               annotation_text="Test period", annotation_position="top left", annotation_font_color=ACCENT_2)
 style_fig(fig, height=380)
 fig.update_layout(showlegend=False)
-st.plotly_chart(fig, use_container_width=True, config=CHART_CONFIG)
+st.plotly_chart(fig, width="stretch", config=CHART_CONFIG)
 
 # ── Features ─────────────────────────────────────────────────────────────────
 section("What it does", "From raw records to decisions",

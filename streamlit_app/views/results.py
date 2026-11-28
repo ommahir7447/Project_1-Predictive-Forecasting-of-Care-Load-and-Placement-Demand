@@ -31,7 +31,7 @@ tbl.insert(0, "Rank", range(1, len(tbl) + 1))
 c1, c2 = st.columns([1.25, 1])
 with c1:
     st.dataframe(
-        tbl, hide_index=True, use_container_width=True, height=300,
+        tbl, hide_index=True, width="stretch", height=300,
         column_config={
             "Accuracy %": st.column_config.ProgressColumn("Accuracy %", format="%.2f", min_value=0, max_value=100),
             "MAE": st.column_config.NumberColumn(format="%.1f"),
@@ -52,7 +52,7 @@ with c2:
     fig.update_yaxes(autorange="reversed")
     if h == 213:
         fig.update_xaxes(type="log")
-    st.plotly_chart(fig, use_container_width=True, config=CHART_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=CHART_CONFIG)
 
 # ── Surge warning ────────────────────────────────────────────────────────────
 section("Early warning", "Which model saw the surge coming?",
@@ -70,7 +70,7 @@ fig2 = go.Figure(go.Bar(
 fig2.add_vline(x=0, line_color=rgba("#14213d", 0.35))
 style_fig(fig2, height=280)
 fig2.update_layout(hovermode="closest", showlegend=False, margin=dict(l=8, r=70, t=16, b=8))
-st.plotly_chart(fig2, use_container_width=True, config=CHART_CONFIG)
+st.plotly_chart(fig2, width="stretch", config=CHART_CONFIG)
 never = surge[surge["Lead time (days)"].isna()]["Model"].tolist()
 if never:
     callout(f"<b>Never flagged the breach:</b> {', '.join(never)}.", DANGER)

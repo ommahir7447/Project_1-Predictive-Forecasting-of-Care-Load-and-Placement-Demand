@@ -77,7 +77,7 @@ with tab1:
                       annotation_text=f"Threshold {capacity:,}", annotation_font_color=DANGER, annotation_position="top left")
         fig.add_vline(x=test_start, line_color=rgba(ACCENT_2, 0.5), line_dash="dot")
         style_fig(fig, f"Children in HHS care: last 90 days of history and {horizon}-day forecast", height=480)
-        st.plotly_chart(fig, use_container_width=True, config=CHART_CONFIG)
+        st.plotly_chart(fig, width="stretch", config=CHART_CONFIG)
 
     with right:
         panel_title("Breach alerts")
@@ -101,7 +101,7 @@ with tab2:
                            customdata=h["discharged"], hovertemplate="Discharged %{customdata:,.0f}<extra></extra>"))
         style_fig(f, "Daily intake vs discharges", height=360)
         f.update_layout(barmode="relative", bargap=0.1)
-        st.plotly_chart(f, use_container_width=True, config=CHART_CONFIG)
+        st.plotly_chart(f, width="stretch", config=CHART_CONFIG)
     with c2:
         f = go.Figure()
         f.add_trace(go.Bar(x=h["date"], y=h["net_flow"], name="Net flow",
@@ -109,7 +109,7 @@ with tab2:
                            hovertemplate="Net flow %{y:+,.0f}<extra></extra>"))
         f.add_trace(go.Scatter(x=h["date"], y=h["net_flow_rollmean7"], name="7-day average", line=dict(color=WARN, width=2)))
         style_fig(f, "Net flow (transfers − discharges)", height=360)
-        st.plotly_chart(f, use_container_width=True, config=CHART_CONFIG)
+        st.plotly_chart(f, width="stretch", config=CHART_CONFIG)
     callout("<b>Why net flow matters:</b> when transfers into care exceed discharges for several days in a row, "
             "care load rises. A sustained positive 7-day average is an early signal of a coming surge.", ACCENT)
 
@@ -119,7 +119,7 @@ with tab3:
     with c1:
         panel_title(f"Metrics over {horizon} days")
         st.dataframe(
-            metrics, hide_index=True, use_container_width=True,
+            metrics, hide_index=True, width="stretch",
             column_config={
                 "Accuracy %": st.column_config.ProgressColumn("Accuracy %", format="%.2f", min_value=0, max_value=100),
                 "MAE": st.column_config.NumberColumn(format="%.1f"),
@@ -137,7 +137,7 @@ with tab3:
                                boxmean=True))
         style_fig(f, height=320)
         f.update_layout(showlegend=False, hovermode="closest", yaxis_title="Predicted − actual")
-        st.plotly_chart(f, use_container_width=True, config=CHART_CONFIG)
+        st.plotly_chart(f, width="stretch", config=CHART_CONFIG)
 
     panel_title("Actual vs predicted, one model")
     pick = st.selectbox("Model", selected, label_visibility="collapsed")
@@ -148,7 +148,7 @@ with tab3:
     f.add_trace(go.Scatter(x=m["date"], y=m["predicted"], name="Predicted", line=dict(color=color, width=2, dash="dash"),
                            fill="tonexty", fillcolor=rgba(color, 0.12)))
     style_fig(f, f"{pick}: shaded area is the forecast error", height=360)
-    st.plotly_chart(f, use_container_width=True, config=CHART_CONFIG)
+    st.plotly_chart(f, width="stretch", config=CHART_CONFIG)
 
 # ── Scenarios ────────────────────────────────────────────────────────────────
 with tab4:
@@ -167,7 +167,7 @@ with tab4:
     style_fig(f, "RMSE by forecast horizon (log scale)", height=400)
     f.update_xaxes(type="category", title="Horizon (days)")
     f.update_yaxes(type="log", title="RMSE")
-    st.plotly_chart(f, use_container_width=True, config=CHART_CONFIG)
+    st.plotly_chart(f, width="stretch", config=CHART_CONFIG)
 
     panel_title(f"Surge lead time at {capacity:,} children")
     surge = surge_lead_times(fc[fc["model"].isin(selected)], capacity)
@@ -177,7 +177,7 @@ with tab4:
         show = surge.copy()
         show["Predicted breach"] = show["Predicted breach"].dt.strftime("%d %b %Y").fillna("Never")
         show["Actual breach"] = show["Actual breach"].dt.strftime("%d %b %Y")
-        st.dataframe(show, hide_index=True, use_container_width=True,
+        st.dataframe(show, hide_index=True, width="stretch",
                      column_config={"Lead time (days)": st.column_config.NumberColumn(format="%+d")})
         html('<div class="muted" style="font-size:.8rem">Positive lead time = the model warned before the real breach. '
              '"Days flagged" counts all test days the model predicted above the threshold; a high count means many false alarms.</div>')
