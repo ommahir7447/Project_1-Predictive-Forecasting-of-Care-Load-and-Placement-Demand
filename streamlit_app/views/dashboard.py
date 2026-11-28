@@ -56,10 +56,10 @@ with tab1:
         test_start = sub["date"].min()
         pre = hist[hist["date"] < test_start].tail(90)
         fig.add_trace(go.Scatter(x=pre["date"], y=pre["hhs_care"], name="History",
-                                 line=dict(color="#475569", width=1.6), hovertemplate="History %{y:,.0f}<extra></extra>"))
+                                 line=dict(color="#94a3b8", width=1.6), hovertemplate="History %{y:,.0f}<extra></extra>"))
         act = sub.drop_duplicates("date").sort_values("date")
         fig.add_trace(go.Scatter(x=act["date"], y=act["actual"], name="Actual",
-                                 line=dict(color="#e6eaf2", width=2.2), hovertemplate="Actual %{y:,.0f}<extra></extra>"))
+                                 line=dict(color="#14213d", width=2.2), hovertemplate="Actual %{y:,.0f}<extra></extra>"))
         for model in selected:
             m = sub[sub["model"] == model].sort_values("date")
             color = MODEL_COLORS.get(model, ACCENT)
@@ -144,7 +144,7 @@ with tab3:
     m = sub[sub["model"] == pick].sort_values("date")
     color = MODEL_COLORS.get(pick, ACCENT)
     f = go.Figure()
-    f.add_trace(go.Scatter(x=m["date"], y=m["actual"], name="Actual", line=dict(color="#e6eaf2", width=2)))
+    f.add_trace(go.Scatter(x=m["date"], y=m["actual"], name="Actual", line=dict(color="#14213d", width=2)))
     f.add_trace(go.Scatter(x=m["date"], y=m["predicted"], name="Predicted", line=dict(color=color, width=2, dash="dash"),
                            fill="tonexty", fillcolor=rgba(color, 0.12)))
     style_fig(f, f"{pick}: shaded area is the forecast error", height=360)

@@ -33,10 +33,10 @@ cards([
     ("NP", "Naïve Persistence", "Baseline. Tomorrow's value equals today's value.", DANGER),
     ("MA", "Moving Average (7-day)", "Baseline. The average of the last seven days.", WARN),
     ("AR", "ARIMA (2,1,2)", "Statistical. Autoregressive terms, first differencing and moving-average error terms.", ACCENT),
-    ("SA", "SARIMA (1,1,1)(1,1,1,7)", "Statistical. ARIMA plus a weekly seasonal component.", "#c084fc"),
+    ("SA", "SARIMA (1,1,1)(1,1,1,7)", "Statistical. ARIMA plus a weekly seasonal component.", "#60a5fa"),
     ("HW", "Holt-Winters", "Statistical. Additive exponential smoothing of level, trend and weekly seasonality.", ACCENT_2),
     ("RF", "Random Forest", "Machine learning. 300 trees, depth 10, trained on the 26 engineered features.", SUCCESS),
-    ("GB", "Gradient Boosting", "Machine learning. 300 trees, learning rate 0.05, depth 5.", "#facc15"),
+    ("GB", "Gradient Boosting", "Machine learning. 300 trees, learning rate 0.05, depth 5.", "#9a3412"),
 ])
 
 section("Metrics", "Measuring what matters to planners")

@@ -26,7 +26,7 @@ html(f"""
 </div>
 """)
 
-c1, c2, c3, _ = st.columns([1.1, 1, 1, 2.4])
+c1, c2, c3, _ = st.columns([1.4, 1.25, 1.1, 1.9])
 c1.page_link("views/dashboard.py", label="Open the dashboard", icon=":material/arrow_forward:")
 c2.page_link("views/results.py", label="See the results", icon=":material/leaderboard:")
 c3.page_link(LINKS["github"], label="Source code", icon=":material/code:")
@@ -75,5 +75,5 @@ cards([
     ("MC", "Model comparison", "MAE, RMSE, MAPE and R² for every model, plus a deep-dive of actual vs predicted.", SUCCESS),
     ("SC", "Scenario analysis", "See how error grows with the horizon and which model wins at each one.", WARN),
     ("DF", "Flow analysis", "Track daily discharges and net flow, the early signal that care load is about to rise.", ACCENT_2),
-    ("HN", "Honest benchmarking", "Every model is measured against a naïve baseline, which turned out to be very hard to beat.", "#c084fc"),
+    ("HN", "Honest benchmarking", "Every model is measured against a naïve baseline, which turned out to be very hard to beat.", "#1d4ed8"),
 ])

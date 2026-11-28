@@ -67,7 +67,7 @@ fig2 = go.Figure(go.Bar(
     text=s["Lead time (days)"].map(lambda v: f"{v:+d} days"), textposition="outside",
     hovertemplate="<b>%{y}</b><br>Lead time %{x:+d} days<extra></extra>",
 ))
-fig2.add_vline(x=0, line_color=rgba("#94a3b8", 0.5))
+fig2.add_vline(x=0, line_color=rgba("#14213d", 0.35))
 style_fig(fig2, height=280)
 fig2.update_layout(hovermode="closest", showlegend=False, margin=dict(l=8, r=70, t=16, b=8))
 st.plotly_chart(fig2, use_container_width=True, config=CHART_CONFIG)
