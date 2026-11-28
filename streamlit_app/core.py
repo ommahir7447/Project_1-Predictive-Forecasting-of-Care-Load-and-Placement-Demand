@@ -9,7 +9,7 @@ import streamlit as st
 BASE_DIR = Path(__file__).parent
 
 LINKS = {
-    "github": "https://github.com/ommahir7447/Project-1-Predictive-Forecasting-of-Care-Load---Placement-Demand-",
+    "github": "https://github.com/ommahir7447/Project_1-Predictive-Forecasting-of-Care-Load-and-Placement-Demand",
     "profile": "https://github.com/ommahir7447",
 }
 
